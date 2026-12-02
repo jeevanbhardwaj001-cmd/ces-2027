@@ -696,16 +696,15 @@ h1, h2, h3, p { margin-top: 0; }
   .event-replay-image img { aspect-ratio: 1.55; }
 }
 @media (max-width: 640px) {
-  html { scroll-padding-top: 90px; }
+  html { scroll-padding-top: 110px; }
   .ces-bar { min-height: 32px; padding: 0 12px; gap: 7px; font-size: 8px; }
   .ces-bar > span { white-space: nowrap; }
   .ces-bar a { margin-left: auto; }
-  .navigation { width: calc(100% - 24px); height: 61px; padding: 0 14px; border-radius: 0 0 14px 14px; }
-  .wordmark { width: 82px; }
-  .nav-links { min-width: 0; gap: 10px; margin: 0 0 0 auto; }
+  .navigation { width: calc(100% - 24px); height: auto; min-height: 61px; padding: 8px 14px; flex-wrap: wrap; row-gap: 7px; border-radius: 0 0 14px 14px; }
+  .wordmark { width: 82px; flex: 0 0 82px; }
+  .nav-links { order: 1; flex: 1 0 100%; min-width: 0; justify-content: space-between; gap: 10px; margin: 0; }
   .nav-links a { font-size: 10px; white-space: nowrap; }
-  .button-nav { display: none; }
-  .button-nav { min-height: 35px; padding: 0 11px; gap: 7px; font-size: 10px; }
+  .button-nav { display: inline-flex; min-height: 35px; padding: 0 8px 0 11px; gap: 7px; font-size: 10px; }
   .hero { min-height: 560px; padding: 78px 20px 32px; }
   .hero-event-label { top: 20px; left: 20px; font-size: 14px; }
   .hero h1 { margin-bottom: 16px; font-size: clamp(36px, 9vw, 45px); }
@@ -953,6 +952,26 @@ html[data-show-state="post"] [data-ces-only] { display: none !important; }
 }
 .button-nav.cta-button:not(:disabled):hover > .button-arrow,
 .footer-booking.cta-button:not(:disabled):hover > .button-arrow {
+  color: #17200b;
+  background: rgba(23,32,11,.12);
+}
+.mobile-booking.cta-button {
+  color: #17200b;
+  background: var(--lime);
+}
+.mobile-booking.cta-button:not(:disabled):hover {
+  color: #17200b;
+  background: var(--lime-hover);
+  box-shadow: 0 0 0 3px rgba(163,205,58,.16), 0 8px 20px rgba(141,181,46,.2);
+}
+.mobile-booking.cta-button:focus-visible {
+  outline-color: rgba(163,205,58,.7);
+}
+.mobile-booking.cta-button > .button-arrow {
+  color: #17200b;
+  background: rgba(23,32,11,.12);
+}
+.mobile-booking.cta-button:not(:disabled):hover > .button-arrow {
   color: #17200b;
   background: rgba(23,32,11,.12);
 }
