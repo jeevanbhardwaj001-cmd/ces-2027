@@ -99,16 +99,15 @@
     track("form_start", {});
   }, { once: true });
 
-  bookingForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (!bookingForm.reportValidity()) return;
+  bookingForm.addEventListener("submit", () => {
+    bookingForm.querySelector('input[name="_replyto"]').value = bookingForm.querySelector('input[name="email"]').value;
 
     track("form_submit", {
       role: bookingRole.value,
       preferred_day: bookingForm.elements.preferred_day.value,
-      destination: "not_configured"
+      destination: "formsubmit"
     });
-    bookingStatus.textContent = "Online booking is not connected yet. Please email marketing@novushitech.com to arrange your meeting.";
+    bookingStatus.textContent = "Sending your booking request...";
   });
 
   const videoCallForm = document.getElementById("video-call-form");
