@@ -99,15 +99,46 @@
     track("form_start", {});
   }, { once: true });
 
-  bookingForm.addEventListener("submit", () => {
-    bookingForm.querySelector('input[name="_replyto"]').value = bookingForm.querySelector('input[name="email"]').value;
+  bookingForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!bookingForm.reportValidity()) return;
 
-    track("form_submit", {
-      role: bookingRole.value,
-      preferred_day: bookingForm.elements.preferred_day.value,
-      destination: "formsubmit"
-    });
+    bookingButton.disabled = true;
+    bookingStatus.style.color = "var(--body)";
     bookingStatus.textContent = "Sending your booking request...";
+
+    try {
+      const response = await fetch(bookingForm.action, {
+        method: "POST",
+        body: new FormData(bookingForm),
+        headers: { Accept: "application/json" }
+      });
+      const result = await response.json();
+
+      if (!response.ok || !result.ok) {
+        throw new Error(result.message || "The booking request could not be saved.");
+      }
+
+      track("form_submit", {
+        role: bookingRole.value,
+        preferred_day: bookingForm.elements.preferred_day.value,
+        destination: "google_apps_script"
+      });
+
+      const destination = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? new URL("thank-you.html", window.location.href)
+        : new URL("/ces-2027/thank-you.html", window.location.origin);
+      const preferredDay = bookingForm.elements.preferred_day.value;
+      if (preferredDay) {
+        destination.searchParams.set("day", preferredDay);
+      }
+      window.location.assign(destination.href);
+    } catch (error) {
+      console.error("Could not submit the booking request.", error);
+      bookingStatus.style.color = "#9d2929";
+      bookingStatus.textContent = "We couldn't send your request. Please try again or email jeevan.kumar@novushitech.com.";
+      bookingButton.disabled = false;
+    }
   });
 
   const videoCallForm = document.getElementById("video-call-form");
