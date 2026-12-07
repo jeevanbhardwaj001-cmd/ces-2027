@@ -800,10 +800,11 @@ h1, h2, h3, p { margin-top: 0; }
 }
 @media (max-width: 640px) {
   html { scroll-padding-top: 110px; }
+  #top h2 { font-size: 30px; }
   .ces-bar { min-height: 32px; padding: 0 12px; gap: 7px; font-size: 8px; }
   .ces-bar > span { white-space: nowrap; }
   .ces-bar a { margin-left: auto; }
-  .navigation { width: calc(100% - 24px); height: auto; min-height: 61px; padding: 8px 14px; flex-wrap: nowrap; border-radius: 0 0 14px 14px; }
+  .navigation { width: 100%; height: auto; min-height: 61px; padding: 8px 14px; flex-wrap: nowrap; border-radius: 0 0 14px 14px; }
   .wordmark { width: 82px; flex: 0 0 82px; }
   .nav-links { display: none; }
   .button-nav { display: inline-flex; min-height: 35px; padding: 0 8px 0 11px; gap: 7px; font-size: 10px; }
@@ -956,7 +957,7 @@ h1, h2, h3, p { margin-top: 0; }
     font-weight: 700;
     backdrop-filter: blur(12px);
   }
-  .mobile-booking span { color: rgba(23,32,11,.72); font-size: 12px; font-weight: 400; }
+  .mobile-booking span { color: rgba(23,32,11,.72); font-size: 12px; font-weight: 800; }
   .mobile-booking b { margin-left: auto; color: #17200b; font-size: 17px; }
 }
 @media (max-width: 360px) {
